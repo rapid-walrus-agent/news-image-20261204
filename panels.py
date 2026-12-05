@@ -72,8 +72,11 @@ def draw(cv):
         py = 358 + row * (ph + GUTTER)
         box(cv, px, py, pw, ph, 3, NAVY)
         draw_text(cv.buf, cv.w, px + 14, py + 14, tag.upper(), 2, RED, bold=True)
-        stat_scale = 5 if text_w(stat.upper(), 5) <= pw - 28 else 4
-        draw_text(cv.buf, cv.w, px + 14, py + 38, stat.upper(), stat_scale, RED, bold=True)
+        if stat == "STATE VISIT":
+            # Single line at scale 4 fits 264px within 298px inner width, giving clean 16px and 20px vertical margins
+            draw_text(cv.buf, cv.w, px + 14, py + 44, "STATE VISIT", 4, RED, bold=True)
+        else:
+            draw_text(cv.buf, cv.w, px + 14, py + 38, stat.upper(), 5, RED, bold=True)
         for i, line in enumerate(hl):
             draw_text(cv.buf, cv.w, px + 14, py + 92 + i * 26, line.upper(), 3, INK, bold=True)
         for i, line in enumerate(sub):
@@ -127,8 +130,8 @@ def draw(cv):
     fw = 242
     for idx, (f1, f2) in enumerate(footers):
         fx = 13 + idx * (fw + GUTTER)
-        fy = 948
-        box(cv, fx, fy, fw, 66, 2, NAVY)
-        draw_text(cv.buf, cv.w, fx + 10, fy + 8, f1.upper(), 2, RED, bold=True)
+        fy = 952
+        box(cv, fx, fy, fw, 62, 2, NAVY)
+        draw_text(cv.buf, cv.w, fx + 10, fy + 6, f1.upper(), 2, RED, bold=True)
         for j, line in enumerate(wrap_words(f2.upper(), fw - 20, 2)):
-            draw_text(cv.buf, cv.w, fx + 10, fy + 27 + j * 19, line, 2, INK)
+            draw_text(cv.buf, cv.w, fx + 10, fy + 24 + j * 17, line, 2, INK)
