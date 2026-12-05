@@ -1,4 +1,6 @@
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from canvas import Canvas, save_png
 from panels import BG, draw
 
